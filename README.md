@@ -27,6 +27,19 @@ All data is made up. Nothing here connects to Airtable or the live Command Cente
 
 Faded tiles and sections marked "Same as today" are not part of this mockup.
 
+## Version 2
+
+View it: https://rosevillanuevadev.github.io/command-center-mockup/v2/
+
+The same workflow changes as version 1, with layout improvements so less has to be remembered or clicked:
+
+- **Main page:** a search box for projects, people, permits and proposals; where everything stands, from deals to active projects; a "Needs attention" list of everything waiting on someone (signatures, follow-ups, bids ready for Camille's pick, old permit notes, what is coming up); and every project at a glance.
+- **Deals & Proposals:** one page in stage order, with the next step on each row.
+- **Project page:** an at-a-glance row at the top, quick links to each section, the trade contractors inside Team, bids folded away once a pick is made, and tap-to-call phone numbers.
+- **Permit check-in:** one short row per permit showing its latest note, grouped by city so each portal is checked once, oldest note first. Open a permit to add today's update, then "Save and open next".
+
+"Show what changed" marks each change as part of the workflow (also in version 1) or new in version 2.
+
 ## Open questions marked in the mockup
 
 - One document or two: a proposal first, then a separate contract.
@@ -39,3 +52,4 @@ Faded tiles and sections marked "Same as today" are not part of this mockup.
 - `styles.css`: colors and fonts matching the live Command Center
 - `data.js`: demo data
 - `app.js`: screens and clicks
+- `v2/`: version 2, with its own copy of each file
