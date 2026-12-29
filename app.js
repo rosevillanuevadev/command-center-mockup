@@ -410,7 +410,7 @@
       var np = { id: "pr" + (S.projects.length + 1) + "x", name: pr.name, address: pr.address, unit: pr.unit === "Real Estate" ? "EDP" : pr.unit, number: "", clientId: pr.clientId,
         status: "Active", phase: "Pre-Construction", health: "On Track", progress: 0, proposalId: pr.id, contractAmount: v.amount, signedDate: window.DEMO.today,
         detailed: "Created from the signed contract. Project setup starting.", fromSigning: true,
-        team: { executivePM: "Camille A.", pm2: "", constructionAdmin: "Rose C.", siteSuper: "", estimator: "", engineer: "" },
+        team: { executivePM: "Camille P.", pm2: "", constructionAdmin: "Rose C.", siteSuper: "", estimator: "", engineer: "" },
         changeOrders: [], bids: [], contactIds: [pr.clientId] };
       np.number = nextProjectNumber(np.unit);
       S.projects.push(np);
@@ -425,7 +425,7 @@
       var np2 = { id: "pr" + (S.projects.length + 1) + "d", name: dl.name, address: dl.address, unit: dl.unit === "Real Estate" ? "EDP" : dl.unit, number: "", clientId: dl.clientId || "",
         status: "Active", phase: "Pre-Construction", health: "On Track", progress: 0, proposalId: "", dealId: dl.id, contractAmount: 0, signedDate: "",
         detailed: "Created from an internal deal. Project setup starting.",
-        team: { executivePM: "Camille A.", pm2: "", constructionAdmin: "Rose C.", siteSuper: "", estimator: "", engineer: "" },
+        team: { executivePM: "Camille P.", pm2: "", constructionAdmin: "Rose C.", siteSuper: "", estimator: "", engineer: "" },
         changeOrders: [], bids: [], contactIds: dl.clientId ? [dl.clientId] : [] };
       np2.number = nextProjectNumber(np2.unit);
       S.projects.push(np2); dl.projectId = np2.id; dl.stage = "Project created"; dl.next = "Project setup";

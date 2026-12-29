@@ -619,7 +619,7 @@
       var np = { id: "pr" + (S.projects.length + 1) + "x", name: pr.name, address: pr.address, unit: pr.unit === "Real Estate" ? "EDP" : pr.unit, number: "", clientId: pr.clientId,
         status: "Active", phase: "Pre-Construction", health: "On Track", progress: 0, proposalId: pr.id, contractAmount: v.amount, signedDate: T,
         detailed: "Created from the signed contract. Project setup starting.", fromSigning: true,
-        team: { executivePM: "Camille A.", pm2: "", constructionAdmin: "Rose C.", siteSuper: "", estimator: "", engineer: "" },
+        team: { executivePM: "Camille P.", pm2: "", constructionAdmin: "Rose C.", siteSuper: "", estimator: "", engineer: "" },
         changeOrders: [], bids: [], contactIds: [pr.clientId] };
       np.number = nextProjectNumber(np.unit);
       S.projects.push(np);

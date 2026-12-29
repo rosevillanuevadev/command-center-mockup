@@ -82,14 +82,14 @@ window.DEMO = {
       versions: [ { v: 1, date: "2026-10-02", amount: 38000, note: "First version" } ] }
   ],
 
-  team: ["Camille A.", "Rose C.", "Odosa E."],
+  team: ["Camille P.", "Rose C.", "Odosa E."],
 
   projects: [
     { id: "pr1", name: "418 Magnolia Ridge Dr - Apex", address: "418 Magnolia Ridge Dr, Apex", unit: "EDP", number: "EDP-26-10-001",
       clientId: "c1", status: "Active", phase: "Construction", health: "On Track", progress: 62, proposalId: "p7",
       contractAmount: 30000, signedDate: "2026-10-02",
       detailed: "12/18 Framing inspection passed. Insulation next, inspection requested for 12/29. Client picked iron porch railing (change order 1).",
-      team: { executivePM: "Camille A.", pm2: "", constructionAdmin: "Rose C.", siteSuper: "Andre Lewis", estimator: "", engineer: "Ben Tran" },
+      team: { executivePM: "Camille P.", pm2: "", constructionAdmin: "Rose C.", siteSuper: "Andre Lewis", estimator: "", engineer: "Ben Tran" },
       changeOrders: [
         { n: 1, what: "Porch railing in iron instead of wood", amount: 5000, status: "Signed", date: "2026-11-12" },
         { n: 2, what: "Kitchen lighting upgraded to recessed LEDs", amount: 2000, status: "Signed", date: "2026-12-03" },
@@ -110,7 +110,7 @@ window.DEMO = {
       clientId: "c2", status: "Active", phase: "Permitting", health: "Watch", progress: 18, proposalId: "p6",
       contractAmount: 48500, signedDate: "2026-11-06",
       detailed: "Second review comments in. Architect revising the stair detail. MEP bids out to 8 companies, 5 back.",
-      team: { executivePM: "Camille A.", pm2: "", constructionAdmin: "Rose C.", siteSuper: "", estimator: "", engineer: "Ben Tran" },
+      team: { executivePM: "Camille P.", pm2: "", constructionAdmin: "Rose C.", siteSuper: "", estimator: "", engineer: "Ben Tran" },
       changeOrders: [],
       bids: [
         { trade: "Mechanical", contactId: "s1", requested: "2026-12-10", received: "2026-12-15", amount: 12400, status: "Received" },
@@ -128,7 +128,7 @@ window.DEMO = {
       clientId: "c3", status: "Active", phase: "Design", health: "On Track", progress: 35, proposalId: "",
       contractAmount: 12800, signedDate: "2026-11-14",
       detailed: "Change of use application in review. Zoning asked for an updated parking count.",
-      team: { executivePM: "Camille A.", pm2: "", constructionAdmin: "Rose C.", siteSuper: "", estimator: "", engineer: "" },
+      team: { executivePM: "Camille P.", pm2: "", constructionAdmin: "Rose C.", siteSuper: "", estimator: "", engineer: "" },
       changeOrders: [ { n: 1, what: "Second bathroom exhaust fan", amount: 900, status: "Signed", date: "2026-12-09" } ],
       bids: [],
       contactIds: ["c3", "c13", "c14"] },
@@ -137,7 +137,7 @@ window.DEMO = {
       clientId: "c4", status: "Active", phase: "Construction", health: "At Risk", progress: 48, proposalId: "",
       contractAmount: 72000, signedDate: "2026-12-01",
       detailed: "Sewer tap application waiting on the fee invoice. Extra 40 ft of line needed (change order 1).",
-      team: { executivePM: "Camille A.", pm2: "", constructionAdmin: "Rose C.", siteSuper: "Andre Lewis", estimator: "", engineer: "Ben Tran" },
+      team: { executivePM: "Camille P.", pm2: "", constructionAdmin: "Rose C.", siteSuper: "Andre Lewis", estimator: "", engineer: "Ben Tran" },
       changeOrders: [ { n: 1, what: "Extend sewer line 40 ft to the new tap location", amount: 6400, status: "Waiting for signature", date: "2026-12-18" } ],
       bids: [],
       contactIds: ["c4", "c10"] },
@@ -146,7 +146,7 @@ window.DEMO = {
       clientId: "c5", status: "Active", phase: "Construction", health: "On Track", progress: 71, proposalId: "",
       contractAmount: 26500, signedDate: "2026-10-28",
       detailed: "Permit issued 12/21. Card posted on site.",
-      team: { executivePM: "Camille A.", pm2: "", constructionAdmin: "Rose C.", siteSuper: "Andre Lewis", estimator: "", engineer: "" },
+      team: { executivePM: "Camille P.", pm2: "", constructionAdmin: "Rose C.", siteSuper: "Andre Lewis", estimator: "", engineer: "" },
       changeOrders: [],
       bids: [ { trade: "Electrical", contactId: "s5", requested: "2026-11-02", received: "2026-11-05", amount: 5600, status: "Selected" } ],
       contactIds: ["c5"] },
@@ -155,7 +155,7 @@ window.DEMO = {
       clientId: "c6", status: "Active", phase: "Permitting", health: "On Track", progress: 10, proposalId: "",
       contractAmount: 18900, signedDate: "2026-12-11",
       detailed: "Building permit submitted. No review comments yet.",
-      team: { executivePM: "Camille A.", pm2: "", constructionAdmin: "Rose C.", siteSuper: "", estimator: "", engineer: "" },
+      team: { executivePM: "Camille P.", pm2: "", constructionAdmin: "Rose C.", siteSuper: "", estimator: "", engineer: "" },
       changeOrders: [],
       bids: [],
       contactIds: ["c6", "c12"] }
