@@ -1,7 +1,7 @@
 (function () {
   "use strict";
 
-  var KEY = "cc-mockup-demo-v1";
+  var KEY = "cc-mockup-demo-v1b";
   var S;
 
   function fresh() { return JSON.parse(JSON.stringify(window.DEMO)); }
@@ -74,7 +74,7 @@
 
     return '<h1 class="page-title">Project Command Center</h1>' +
       '<section class="intro"><h2>What\'s in this mockup</h2><ol>' +
-      '<li><a href="#proposals">Deals &amp; Proposals</a>: a deal turns into a proposal, each version is kept, a "Waiting for signature" list shows what to follow up, and a signed contract creates the project and lets Rose C know.</li>' +
+      '<li><a href="#proposals">Deals &amp; Proposals</a>: deals (internal) and proposals (sent to clients) are kept separate, and either one can become a project. Each proposal version is kept, a "Waiting for signature" list shows what to follow up, and a signed contract creates the project and lets Rose C know.</li>' +
       '<li><a href="#project-pr1">A project page</a>: contract and change orders with a running total, Project Team as today plus a new Subcontractors section with bids, and the project\'s own contacts.</li>' +
       '<li><a href="#permits">Daily Permit &amp; Inspection Check-In</a>: the latest note on each permit always shows, a large notes box, and a dated note history.</li>' +
       '</ol><p>Demo data only. Click around: changes stay in this browser until you press "Reset demo". Faded tiles are not part of this mockup.</p></section>' +
@@ -97,7 +97,7 @@
       tile("chat", "Communications", "Calls, meetings, and follow-up items", null) +
       "</div></section>" +
       '<section class="panel"><div class="panel-label">Create or Update</div><div class="tiles">' +
-      tile("doc", "Deals & Proposals", "Deals, proposal versions, signatures, and converting to a project", "#proposals", true) +
+      tile("doc", "Deals & Proposals", "Deals and proposals, kept separate. Either one can become a project", "#proposals", true) +
       tile("folder", "Projects", "Change orders, subcontractors, bids and contacts on each project", "#projects", true) +
       "</div></section>" +
       '<section class="panel"><div class="panel-label">View</div><div class="tiles">' +
@@ -121,17 +121,18 @@
     return '<a class="item" href="#proposal-' + p.id + '"><div><div class="t">' + esc(p.name) + '</div><div class="m">Proposal #' + p.number + " · v" + v.v + " · " + esc(clientName(p.clientId)) + " · " + money(v.amount) + "</div></div><div class=\"r\">" + right + "</div></a>";
   }
 
-  function flow() {
-    return '<div class="flow"><span>Deal</span><i>›</i><span>Proposal (versions)</span><i>›</i><span>Client approves</span><i>›</i><span>Contract signed</span><i>›</i><span>Project created</span></div>';
+  function flow(tab) {
+    if (tab === "deals") return '<div class="flow"><span>Deal (internal)</span><i>›</i><span>Ready to start</span><i>›</i><span>Project created</span></div>';
+    return '<div class="flow"><span>Proposal (versions)</span><i>›</i><span>Client approves</span><i>›</i><span>Contract signed</span><i>›</i><span>Project created</span></div>';
   }
 
   function proposalsView(tab) {
-    var h = '<a class="back" href="#home">← Main Page</a><div class="tabs"><a href="#deals" class="' + (tab === "deals" ? "on" : "") + '">Deals</a><a href="#proposals" class="' + (tab === "proposals" ? "on" : "") + '">Proposals</a></div>' + flow();
+    var h = '<a class="back" href="#home">← Main Page</a><div class="tabs"><a href="#deals" class="' + (tab === "deals" ? "on" : "") + '">Deals</a><a href="#proposals" class="' + (tab === "proposals" ? "on" : "") + '">Proposals</a></div>' + flow(tab);
     if (tab === "deals") {
-      h += '<h1 class="screen">Deals</h1><p class="sub">Opportunities before they become proposals. When a deal is ready, turn it into a proposal so nothing is typed twice.</p><div class="list">';
+      h += '<h1 class="screen">Deals</h1><p class="sub">Internal opportunities. A deal stays inside the team and never goes to a client, so it doesn\'t become a proposal. When a deal goes ahead, turn it straight into a project so nothing is typed twice.</p><div class="list">';
       S.deals.forEach(function (dl) {
         h += '<div class="item"><div><div class="t">' + esc(dl.name) + '</div><div class="m">' + esc(dl.unit) + " · " + esc(dl.address) + '</div><div class="m">Next: ' + esc(dl.next) + " · due " + fmt(dl.due) + '</div></div><div class="r"><span class="pill">' + esc(dl.stage) + "</span>" +
-          (dl.proposalId ? '<a class="btn sm ghost" href="#proposal-' + dl.proposalId + '">Open proposal</a>' : '<button class="btn sm" data-action="deal-to-proposal" data-id="' + dl.id + '">Turn into proposal</button>') + "</div></div>";
+          (dl.projectId ? '<a class="btn sm ghost" href="#project-' + dl.projectId + '">Open the project</a>' : '<button class="btn sm" data-action="deal-to-project" data-id="' + dl.id + '">Turn into project</button>') + "</div></div>";
       });
       return h + "</div>";
     }
@@ -214,7 +215,7 @@
       if (!list.length) return;
       h += '<div class="group"><div class="group-h">' + u + ' <span class="count">' + list.length + "</span></div>";
       list.forEach(function (p) {
-        h += '<a class="pcard" href="#project-' + p.id + '"><div class="row between"><span class="t">' + esc(p.name) + "</span>" + (p.fromSigning ? '<span class="new">Created from signed contract</span>' : "") + '</div><div class="m">' + esc(p.address) + '</div><div class="m">Project #' + esc(p.number) + " · Client: " + esc(clientName(p.clientId)) + '</div><div class="m">' + esc(p.status) + " · " + esc(p.phase) + "</div></a>";
+        h += '<a class="pcard" href="#project-' + p.id + '"><div class="row between"><span class="t">' + esc(p.name) + "</span>" + (p.fromSigning ? '<span class="new">Created from signed contract</span>' : p.dealId ? '<span class="new">Created from a deal</span>' : "") + '</div><div class="m">' + esc(p.address) + '</div><div class="m">Project #' + esc(p.number) + " · Client: " + esc(clientName(p.clientId)) + '</div><div class="m">' + esc(p.status) + " · " + esc(p.phase) + "</div></a>";
       });
       h += "</div>";
     });
@@ -239,12 +240,13 @@
       '<div class="box"><small>Overall Status</small>' + esc(p.status) + '</div><div class="box"><small>Current Phase</small>' + esc(p.phase) + '</div><div class="box"><small>Project Health</small>' + esc(p.health) + "</div></div>" +
       '<div class="box"><small>Detailed Status</small>' + esc(p.detailed) + "</div></div>";
 
-    var origin = prop ? '<div class="origin"><b>Created from</b> <a href="#proposal-' + prop.id + '">Proposal #' + prop.number + " (v" + current(prop).v + ")</a> · contract signed " + fmt(p.signedDate) + ' · <a href="#project-' + p.id + '" data-action="noop">Signed contract in the project folder</a> <span class="new">New</span></div>' : "";
+    var deal = p.dealId ? find(S.deals, p.dealId) : null;
+    var origin = deal ? '<div class="origin"><b>Created from</b> <a href="#deals">the internal deal "' + esc(deal.name) + '"</a> · no client contract <span class="new">New</span></div>' : prop ? '<div class="origin"><b>Created from</b> <a href="#proposal-' + prop.id + '">Proposal #' + prop.number + " (v" + current(prop).v + ")</a> · contract signed " + fmt(p.signedDate) + ' · <a href="#project-' + p.id + '" data-action="noop">Signed contract in the project folder</a> <span class="new">New</span></div>' : "";
 
     var details = '<dl class="info"><div><dt>Client</dt><dd>' + esc(clientName(p.clientId)) + "</dd></div><div><dt>Address</dt><dd>" + esc(p.address) + "</dd></div><div><dt>Business unit</dt><dd>" + esc(p.unit) + "</dd></div><div><dt>Project #</dt><dd>" + esc(p.number) + "</dd></div><div><dt>Contract amount</dt><dd>" + money(p.contractAmount) + "</dd></div><div><dt>Contract signed</dt><dd>" + (p.signedDate ? fmt(p.signedDate) : "") + "</dd></div></dl>" +
       (prop ? '<p class="muted small" style="margin:10px 0 0">Client, address, scope and amount came over from the signed proposal. Nothing was typed twice.</p>' : "");
 
-    var coRows = '<tr><td><b>Original contract</b></td><td>' + (p.signedDate ? "Signed " + fmt(p.signedDate) : "") + '</td><td></td><td class="num">' + money(p.contractAmount) + "</td></tr>";
+    var coRows = p.dealId ? "" : '<tr><td><b>Original contract</b></td><td>' + (p.signedDate ? "Signed " + fmt(p.signedDate) : "") + '</td><td></td><td class="num">' + money(p.contractAmount) + "</td></tr>";
     p.changeOrders.forEach(function (c) {
       coRows += '<tr class="' + (c.status === "Signed" ? "" : "pending") + '"><td><b>Change order ' + c.n + "</b><br>" + esc(c.what) + "</td><td>" + statusPill(c.status) + '<br><span class="small muted">' + fmt(c.date) + "</span></td><td>" +
         (c.status !== "Signed" ? '<button class="btn sm ghost" data-action="sign-co" data-id="' + p.id + '" data-n="' + c.n + '">Mark signed (demo)</button>' : "") + '</td><td class="num">+' + money(c.amount) + "</td></tr>";
@@ -418,13 +420,16 @@
       toast("<b>Contract signed.</b> Project created from the proposal, Rose C emailed that setup can start, and the signed PDF saved in the project folder.");
       return;
     }
-    if (a === "deal-to-proposal") {
+    if (a === "deal-to-project") {
       var dl = find(S.deals, id);
-      var num = Math.max.apply(null, S.proposals.map(function (x) { return x.number; })) + 1;
-      var np2 = { id: "p" + num, number: num, name: dl.name, clientId: dl.clientId || "", address: dl.address, unit: dl.unit === "Real Estate" ? "EDP" : dl.unit, kind: "Standard template", scope: "From the deal: " + dl.next,
-        status: "Draft", sentDate: window.DEMO.today, versions: [{ v: 1, date: window.DEMO.today, amount: 0, note: "Started from the deal" }] };
-      S.proposals.unshift(np2); dl.proposalId = np2.id; dl.stage = "Proposal started";
-      save(); location.hash = "#proposal-" + np2.id; toast("Proposal started from the deal. Client and address came over.");
+      var np2 = { id: "pr" + (S.projects.length + 1) + "d", name: dl.name, address: dl.address, unit: dl.unit === "Real Estate" ? "EDP" : dl.unit, number: "", clientId: dl.clientId || "",
+        status: "Active", phase: "Pre-Construction", health: "On Track", progress: 0, proposalId: "", dealId: dl.id, contractAmount: 0, signedDate: "",
+        detailed: "Created from an internal deal. Project setup starting.",
+        team: { executivePM: "Camille A.", pm2: "", constructionAdmin: "Rose C.", siteSuper: "", estimator: "", engineer: "" },
+        changeOrders: [], bids: [], contactIds: dl.clientId ? [dl.clientId] : [] };
+      np2.number = nextProjectNumber(np2.unit);
+      S.projects.push(np2); dl.projectId = np2.id; dl.stage = "Project created"; dl.next = "Project setup";
+      save(); location.hash = "#project-" + np2.id; toast("<b>Project created from the deal.</b> Name and address came over, and Rose C is emailed that setup can start.");
       return;
     }
     if (a === "award") {

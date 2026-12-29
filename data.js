@@ -31,8 +31,8 @@ window.DEMO = {
   ],
 
   deals: [
-    { id: "d1", name: "Cedar Grove ADU", address: "31 Cedar Grove Rd, Hillsborough", unit: "EDP", clientId: "c15", stage: "Ready for proposal", next: "Write proposal", due: "2026-12-28" },
-    { id: "d2", name: "Willow Bend retail space search", address: "Downtown Raleigh, 1,500 to 2,000 sq ft", unit: "Real Estate", clientId: "c7", stage: "Property search", next: "Contact 3 brokers, send LOIs", due: "2027-01-08" },
+    { id: "d1", name: "Cedar Grove lot purchase", address: "31 Cedar Grove Rd, Hillsborough", unit: "EDP", clientId: "", stage: "Ready to start", next: "Turn into a project", due: "2026-12-28" },
+    { id: "d2", name: "Willow Bend retail space search", address: "Downtown Raleigh, 1,500 to 2,000 sq ft", unit: "Real Estate", clientId: "", stage: "Property search", next: "Contact 3 brokers, send LOIs", due: "2027-01-08" },
     { id: "d3", name: "Hillsborough infill lots", address: "Orange Grove St, Hillsborough", unit: "EDP", clientId: "", stage: "Discovery", next: "Site visit", due: "2027-01-12" }
   ],
 

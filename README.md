@@ -9,7 +9,7 @@ All data is made up. Nothing here connects to Airtable or the live Command Cente
 ## What it shows
 
 1. **Deals & Proposals**
-   - A deal turns into a proposal, so nothing is typed twice.
+   - Deals (internal) and proposals (sent to clients) are kept separate. A deal never becomes a proposal; either one can become a project, so nothing is typed twice.
    - Every proposal version is kept.
    - A "Waiting for signature" list, oldest first, marks anything over 7 days for a follow-up.
    - Proposals sent by hand (for example in SignWell) can be logged in a minute.
@@ -31,7 +31,7 @@ Faded tiles and sections marked "Same as today" are not part of this mockup.
 
 View it: https://rosevillanuevadev.github.io/command-center-mockup/v2/
 
-The same workflow changes as version 1, with layout improvements so less has to be remembered or clicked:
+The same workflow changes as version 1, with layout improvements so less has to be remembered or clicked. It doesn't include the Dec 28 deals and proposals change; Camille picked version 1, which shows it:
 
 - **Main page:** a search box for projects, people, permits and proposals; where everything stands, from deals to active projects; a "Needs attention" list of everything waiting on someone (signatures, follow-ups, bids ready for Camille's pick, old permit notes, what is coming up); and every project at a glance.
 - **Deals & Proposals:** one page in stage order, with the next step on each row.
