@@ -76,7 +76,7 @@
       '<section class="intro"><h2>What\'s in this mockup</h2><ol>' +
       '<li><a href="#proposals">Deals &amp; Proposals</a>: deals (internal) and proposals (sent to clients) are kept separate, and either one can become a project. Each proposal version is kept, a "Waiting for signature" list shows what to follow up, and a signed contract creates the project and lets Rose C know.</li>' +
       '<li><a href="#project-pr1">A project page</a>: contract and change orders with a running total, Project Team as today plus a new Subcontractors section with bids, and the project\'s own contacts.</li>' +
-      '<li><a href="#permits">Daily Permit &amp; Inspection Check-In</a>: the latest note on each permit always shows, a large notes box, and a dated note history.</li>' +
+      '<li><a href="#permits">Daily Permit &amp; Inspection Check-In</a>: the latest note on each permit always shows, a large notes box, a dated note history, and an "Add a permit" form so a new permit is entered once and shows on both the check-in and its project page.</li>' +
       '</ol><p>Demo data only. Click around: changes stay in this browser until you press "Reset demo". Faded tiles are not part of this mockup.</p></section>' +
       '<section class="panel"><div class="panel-label">Scoreboard</div><div class="scores">' +
       '<a class="score" href="#projects"><b>' + active + "</b><span>Active Projects</span></a>" +
@@ -327,6 +327,30 @@
       hist + "</article>";
   }
 
+  var PERMIT_TYPES = ["Building", "Electrical", "Plumbing", "Mechanical", "Grading", "Right of Way", "Change of Use", "Sewer Tap"];
+  var PERMIT_STATUSES = ["Requested", "In Review", "Issued", "Inspections"];
+
+  function uniq(list) { return list.filter(function (v, i) { return v && list.indexOf(v) === i; }).sort(); }
+  function options(id, list) { return '<datalist id="' + id + '">' + list.map(function (v) { return '<option value="' + esc(v) + '">'; }).join("") + "</datalist>"; }
+
+  function addPermitForm() {
+    var types = uniq(PERMIT_TYPES.concat(S.permits.map(function (x) { return x.type; })));
+    var places = uniq(S.permits.map(function (x) { return x.jurisdiction; }));
+    var portals = uniq(S.permits.map(function (x) { return x.portal; }));
+    return '<details class="logform"><summary>+ Add a permit <span class="new">New</span></summary><div class="body">' +
+      '<p class="muted small" style="margin-top:0">Enter a new permit once. It shows on this check-in and on its project page.</p>' +
+      '<form data-form="permit"><div class="fgrid">' +
+      '<div class="full"><label class="f" for="ap-proj">Project</label><select id="ap-proj" name="project" required>' + S.projects.map(function (p) { return '<option value="' + p.id + '">' + esc(p.name) + "</option>"; }).join("") + "</select></div>" +
+      '<div><label class="f" for="ap-type">Permit type</label><input type="text" id="ap-type" name="type" list="ap-types" required placeholder="e.g. Building">' + options("ap-types", types) + "</div>" +
+      '<div><label class="f" for="ap-num">Permit number</label><input type="text" id="ap-num" name="number" placeholder="e.g. BLD-26-1201"></div>' +
+      '<div><label class="f" for="ap-place">City or county</label><input type="text" id="ap-place" name="jurisdiction" list="ap-places" required placeholder="e.g. Durham">' + options("ap-places", places) + "</div>" +
+      '<div><label class="f" for="ap-status">Status</label><select id="ap-status" name="status">' + PERMIT_STATUSES.map(function (s) { return "<option" + (s === "In Review" ? " selected" : "") + ">" + s + "</option>"; }).join("") + "</select></div>" +
+      '<div><label class="f" for="ap-portal">Portal</label><input type="text" id="ap-portal" name="portal" list="ap-portals" required placeholder="e.g. Durham LDO portal">' + options("ap-portals", portals) + "</div>" +
+      '<div><label class="f" for="ap-link">Portal link</label><input type="text" id="ap-link" name="link" inputmode="url" placeholder="https://"></div>' +
+      '<div class="full small muted">Portal logins go in the password manager, not here.</div>' +
+      '</div><div class="row" style="margin-top:12px"><button class="btn" type="submit">Add to the check-in</button></div></form></div></details>';
+  }
+
   function permitsView() {
     var updatedToday = S.permits.filter(function (x) { return x.notes[0] && x.notes[0].date === window.DEMO.today; }).length;
     var recent = S.permits.slice().sort(function (a, b) {
@@ -338,6 +362,7 @@
     var h = '<a class="back" href="#home">← Main Page</a><h1 class="screen">Daily Permit &amp; Inspection Check-In</h1><p class="sub">Each permit opens on its latest note, whatever day it was written. Add today\'s update below it.</p>' +
       '<details class="sec"><summary><span>Daily check-in steps <span class="same">Same as today</span></span></summary><div class="body"><ol class="small" style="margin:0;padding-left:18px"><li>Check the Command Center for today\'s direction.</li><li>Durham ROW, by 7:30 a.m.: submit a ROW request for every Durham site working in the ROW.</li><li>Check each portal for status, new review comments and inspection results.</li><li>Schedule the inspections directed.</li><li>Add a short note on each permit.</li><li>Flag failed inspections or new review comments to the PM.</li></ol></div></details>' +
       '<div class="card"><div class="row between"><b>' + fmtLong(window.DEMO.today) + '</b><span class="pill">' + updatedToday + " of " + S.permits.length + ' updated today</span></div></div>' +
+      addPermitForm() +
       '<div class="card hl"><h2>Recently updated <span class="new">New</span></h2><p class="muted small" style="margin-top:-4px">Newest first. Tap one to jump to it. No need to remember the date.</p><div class="recent">' +
       recent.map(function (x) {
         var n = x.notes[0];
@@ -454,6 +479,12 @@
       var x = find(S.permits, id);
       x.notes.unshift({ date: window.DEMO.today, time: nowTime(), by: "Rose C.", check: fd.get("check"), text: fd.get("text"), inspection: fd.get("inspection") || "", direction: fd.get("direction") || "", flag: !!fd.get("flag"), row: !!fd.get("row") });
       save(); pendingScroll = id; render(); toast("Saved. This is now the latest note and stays on top until the next update.");
+    } else if (kind === "permit") {
+      var pj = project(fd.get("project")), place = String(fd.get("jurisdiction")).trim();
+      var np = { id: "pm" + Date.now(), projectId: pj.id, address: pj.address.split(",")[0], jurisdiction: place, type: String(fd.get("type")).trim(),
+        number: fd.get("number") || "Number to come", portal: fd.get("portal"), link: fd.get("link") || "", status: fd.get("status"), durham: /durham/i.test(place), notes: [] };
+      S.permits.push(np);
+      save(); pendingScroll = np.id; render(); toast("<b>Permit added.</b> It shows on this check-in and on the project page, so it's entered once.");
     } else if (kind === "co") {
       var p = project(id);
       p.changeOrders.push({ n: p.changeOrders.length + 1, what: fd.get("what"), amount: Number(fd.get("amount")), status: "Waiting for signature", date: window.DEMO.today });

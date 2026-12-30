@@ -24,6 +24,7 @@ All data is made up. Nothing here connects to Airtable or the live Command Cente
    - A "Recently updated" list to jump to any permit.
    - A large notes box, the less used fields folded under "More fields", and a dated note history.
    - Portal logins are not shown on the page.
+   - An "Add a permit" button and form (Dec 30). Today a permit added on a project saves to Airtable and never reaches the check-in, which reads its own list in Zite. Here a new permit is entered once and shows on both the check-in and its project page.
 
 Faded tiles and sections marked "Same as today" are not part of this mockup.
 
